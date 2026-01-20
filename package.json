@@ -1,0 +1,22 @@
+{
+  "name": "testautomation-gitbasic",
+  "version": "1.0.0",
+  "description": "Some text additional text",
+  "main": "index.js",
+  "scripts": {},
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/adrianapetrova-ux/TestAutomation-GitBasic.git"
+  },
+  "keywords": [],
+  "author": "",
+  "license": "ISC",
+  "bugs": {
+    "url": "https://github.com/adrianapetrova-ux/TestAutomation-GitBasic/issues"
+  },
+  "homepage": "https://github.com/adrianapetrova-ux/TestAutomation-GitBasic#readme",
+  "devDependencies": {
+    "@playwright/test": "^1.57.0",
+    "@types/node": "^25.0.9"
+  }
+}
