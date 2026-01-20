@@ -4,11 +4,10 @@ test('has title', async ({ page }) => {
   await page.goto('https://playwright.dev/');
 
   // Expect a title "to contain" a substring.
-  await expect(page).toHaveTitle(/Playwright/);
+  await expect(page).toHaveTitle('Playwright');
 });
 
-await pageXOffset.getByRole('link', { name: 'GitHub repository' }).click();
-
+//await page.getByRole('link', { name: 'GitHub repository' }).click();
 
 test('get started link', async ({ page }) => {
   await page.goto('https://playwright.dev/');
@@ -20,12 +19,21 @@ test('get started link', async ({ page }) => {
   await expect(page.getByRole('heading', { name: 'Installation' })).toBeVisible();
 });
 
-// test ('homepage title', async ({ page }) => {
-//   await page.goto('https://the-internet.herokuapp.com/');
-//   await expect(page).toHaveTitle('the Internet');
-// });       
+test ('homepage title', async ({ page }) => {
+  await page.goto('https://the-internet.herokuapp.com/');
+  await expect(page).toHaveTitle('The Internet');
+});       
 
-// test('successful login', async ({page})=> {
-//   await page.goto('https://the-internet.herokuapp.com/login');
-//   await page.getByRole('link', { name: 'Form Authentication' }).click();
-// });
+test('successful login', async ({page})=> {
+  await page.goto('https://the-internet.herokuapp.com/login');
+  await page.getByRole('link', { name: 'Form Authentication' }).click();
+});
+
+test('failed login', async ({page})=> {
+  await page.goto('https://the-internet.herokuapp.com/login');
+  await page.getByRole('textbox', { name: 'Username' }).fill('wronguser');
+  await page.getByRole('textbox', { name: 'Password' }).fill('wrongpassword');
+  await page.getByRole('button', { name: 'Login' }).click();
+  
+  await expect(page.getByText('Your username is invalid!')).toBeVisible();
+});
