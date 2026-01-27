@@ -136,3 +136,45 @@ test('check and uncheck boxes', async ({ page }) => {
   await checkboxes.nth(1).uncheck();
   await expect(checkboxes.nth(1)).not.toBeChecked();
 });
+
+test ('login in kazancasino', async ({page})=>{
+  await page.goto('https://kazancasino-stage.fsclub.tech/');
+  const loginButton = page.locator('.user-login-button #buttonHeaderLogin');
+  
+  const iframe = page.locator('#newLoginIframe');
+
+  await expect(iframe).toBeVisible({timeout: 15000});
+  const usernameFieldInput = iframe.getByTestId('userName');
+  const passwordFieldInput = iframe.getByTestId('password');
+  await loginButton.click();
+  await usernameFieldInput.fill('AdiKazanCasino2');
+  await passwordFieldInput.fill('Password01!');
+
+  const submitButton = iframe.getByTestId('login-submit-button');
+  await submitButton.click();
+
+  await expect(page.getByTestId('loggerUserAvatar')).toBeVisible({timeout: 15000});
+});
+
+test('login in kazancasino2', async ({page})=> {
+
+  await page.goto('https://kazancasino-stage.fsclub.tech/');
+
+  const loginButton = page.locator('.user-login-button #buttonHeaderLogin');
+  const iframe = page.frameLocator('#newLoginIframe');
+
+  const userNameFieldInput = iframe.getByTestId('userName');
+  const passwordFieldInput = iframe.getByTestId('password');
+  const submitButton = iframe.getByTestId('login-submit-button');
+
+
+  await loginButton.click();
+  await userNameFieldInput.fill('AdiKazanCAP3');
+  await passwordFieldInput.fill('Password01');
+
+  await submitButton.click();
+
+  const loggedUserName = page.getByTestId('loggedUserName');
+  await expect(loggedUserName).toBeVisible();
+  await expect(loggedUserName).toHaveText('AdiKazanCAP3');
+});
