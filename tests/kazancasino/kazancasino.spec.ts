@@ -11,7 +11,6 @@ test('login in kazancasino', async ({page})=> {
 
   const loginButton = page.locator('.user-login-button #buttonHeaderLogin');
   const iframe = page.frameLocator('#newLoginIframe');
-
   const userNameFieldInput = iframe.getByTestId('userName');
   const passwordFieldInput = iframe.getByTestId('password');
   const submitButton = iframe.getByTestId('login-submit-button');
@@ -20,10 +19,10 @@ test('login in kazancasino', async ({page})=> {
   await loginButton.click();
   await userNameFieldInput.fill('AdiKazanCAP3');
   await passwordFieldInput.fill('Password01');
-
   await submitButton.click();
 
   const loggedUserName = page.getByTestId('loggedUserName');
+
   await expect(loggedUserName).toBeVisible();
   await expect(loggedUserName).toHaveText('AdiKazanCAP3');
 });
@@ -73,7 +72,7 @@ test('unsuccessful login - empty fields', async ({ page }) => {
 
   await submitButton.click({timeout: 5000});
 
-  await expect(page.frameLocator('#newLoginIframe').getByTestId('input-userName-error')).toBeVisible();
+  await expect(page.frameLocator('#newLoginIframe').getByTestId('input-userName-error', {"UserName error message"})).toBeVisible();
   await expect(page.frameLocator('#newLoginIframe').getByTestId('input-password-error')).toBeVisible();
 
   const loggedUserName = page.getByTestId('loggedUserName');

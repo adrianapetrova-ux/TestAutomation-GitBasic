@@ -178,3 +178,4 @@ test('login in kazancasino2', async ({page})=> {
   await expect(loggedUserName).toBeVisible();
   await expect(loggedUserName).toHaveText('AdiKazanCAP3');
 });
+

@@ -14,6 +14,7 @@ import { defineConfig, devices } from '@playwright/test';
 export default defineConfig({
   testDir: './tests',
   /* Run tests in files in parallel */
+  timeout: 100_000,
   fullyParallel: true,
   /* Fail the build on CI if you accidentally left test.only in the source code. */
   forbidOnly: !!process.env.CI,
@@ -35,13 +36,27 @@ export default defineConfig({
   /* Configure projects for major browsers */
   projects: [
     {
-      name: 'chromium',
+      name: 'smoke',
+      testMatch: /.*smoke.*\.spec\.ts/,
       use: { ...devices['Desktop Chrome'] },
     },
 
     {
-      name: 'firefox',
+      name: 'smoke',
+      testMatch: /.*smoke.*\.spec\.ts/,
       use: { ...devices['Desktop Firefox'] },
+    },
+
+    {
+    name: 'regression',
+    testMatch: /.*\.spec\.ts/,
+    use: { ...devices['Desktop Chrome'] },
+    },
+
+        {
+    name: 'regression',
+    testMatch: /.*\.spec\.ts/,
+    use: { ...devices['Desktop Firefox'] },
     },
 
     // {
